@@ -6,6 +6,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
 from django.conf import settings
 from django.views.generic.base import TemplateView
+from django.contrib.auth.decorators import login_required
 
 import gopay
 from gopay.enums import Recurrence, PaymentInstrument, BankSwiftCode, Currency, Language
@@ -153,7 +154,11 @@ def paymentComplete(request):
     return JsonResponse("Payment completed!", safe=False)
 
 
+@login_required
 def create_invoice(request):
+    if not request.user.is_authenticated:
+        return redirect("login")
+
     if request.method == "POST":
         amount_val = request.POST.get("amount") or 500
         invoice = Invoice.objects.create(
@@ -177,7 +182,10 @@ def create_invoice(request):
     )
 
 
+@login_required
 def invoice_detail(request, id=None, slug=None):
+    if not request.user.is_authenticated:
+        return redirect("login")
     if id is not None:
         invoice = get_object_or_404(Invoice, id=id)
     elif slug is not None:
