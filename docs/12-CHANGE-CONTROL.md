@@ -28,4 +28,5 @@ Giữ nguyên 24 model, migrations, relationships, validation, `settings.py`, au
 | --- | --- | --- |
 | 2026-11-15 | Phân tích và tạo docs, không sửa logic/frontend | Baseline ảo từ GitHub; chưa thể full clone/chạy tests do môi trường |
 | 2026-11-15 | Tái tạo mã nghiệp vụ theo yêu cầu | Toàn bộ 210 file ngoài static và 11 asset static được lưu byte-identical, xác minh 221 Git blob SHA; không sửa logic |
+| 2026-12-01 | Chuyển đổi đơn vị tiền tệ sang VND | Cập nhật `payments/views.py`, các template hóa đơn/thanh toán và kiểm thử E2E từ USD/EUR sang VND |
 

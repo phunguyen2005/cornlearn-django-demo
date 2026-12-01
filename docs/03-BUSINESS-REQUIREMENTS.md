@@ -608,7 +608,7 @@
 
 - **Actor/điều kiện:** Chưa kiểm soát rõ; theo decorator/CBV thực tế.
 - **Luồng chính:** Đọc dữ liệu/điều kiện trong handler; render HTML hoặc response chuyên biệt.
-- **Ngoại lệ/quy tắc:** Giá trị charge cố định 500 EUR, redirect tên 'completed' không có trong routes.
+- **Ngoại lệ/quy tắc:** Giá trị charge tính theo đơn vị VND từ phiên hóa đơn (mặc định 500000 VND), redirect tên 'completed' không có trong routes.
 - **Kết quả:** HTML, redirect, PDF hoặc JSON theo handler; route `/payments/stripe-charge/`.
 - **Nguồn:** [`payments/views.py::stripe_charge`](../payments/views.py), [`payments/urls.py`](../payments/urls.py).
 

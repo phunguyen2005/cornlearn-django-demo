@@ -9,12 +9,35 @@ from django.views.generic.base import TemplateView
 from django.contrib.auth.decorators import login_required
 
 import gopay
-from gopay.enums import Recurrence, PaymentInstrument, BankSwiftCode, Currency, Language
+from gopay.enums import Recurrence, PaymentInstrument, BankSwiftCode, Language
 from .models import Invoice
 
 
+DEFAULT_AMOUNT_VND = 500000
+
+
+def _get_session_invoice_amount(request, default=DEFAULT_AMOUNT_VND):
+    invoice_session = request.session.get("invoice_session", "")
+    if invoice_session != "":
+        invoice = None
+        if str(invoice_session).isdigit():
+            invoice = Invoice.objects.filter(id=int(invoice_session)).first()
+        if invoice is None:
+            invoice = Invoice.objects.filter(invoice_code=str(invoice_session)).first()
+        if invoice and (invoice.total or invoice.amount):
+            return int(float(invoice.total or invoice.amount))
+    return default
+
+
 def payment_paypal(request):
-    return render(request, "payments/paypal.html", context={})
+    return render(
+        request,
+        "payments/paypal.html",
+        context={
+            "amount": _get_session_invoice_amount(request),
+            "currency": "VND",
+        },
+    )
 
 
 def payment_stripe(request):
@@ -39,8 +62,9 @@ class PaymentGetwaysView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super(PaymentGetwaysView, self).get_context_data(**kwargs)
         context["key"] = settings.STRIPE_PUBLISHABLE_KEY
-        context["amount"] = 500
-        context["description"] = "Stripe Payment"
+        context["amount"] = _get_session_invoice_amount(self.request)
+        context["currency"] = "VND"
+        context["description"] = "Stripe Payment (VND)"
         context["invoice_session"] = self.request.session.get("invoice_session", "")
         return context
 
@@ -50,9 +74,9 @@ def stripe_charge(request):
 
     if request.method == "POST":
         charge = stripe.Charge.create(
-            amount=500,
-            currency="eur",
-            description="A Django charge",
+            amount=_get_session_invoice_amount(request),
+            currency="vnd",
+            description="A Django charge (VND)",
             source=request.POST["stripeToken"],
         )
         invoice_code = request.session["invoice_session"]
@@ -110,13 +134,13 @@ def gopay_charge(request):
                         "country_code": "CZE",
                     },
                 },
-                "amount": 150,
-                "currency": Currency.CZECH_CROWNS,
+                "amount": DEFAULT_AMOUNT_VND,
+                "currency": "VND",
                 "order_number": "001",
-                "order_description": "pojisteni01",
+                "order_description": "tuition_payment_01",
                 "items": [
-                    {"name": "item01", "amount": 50},
-                    {"name": "item02", "amount": 100},
+                    {"name": "item01", "amount": 200000},
+                    {"name": "item02", "amount": 300000},
                 ],
                 "additional_params": [{"name": "invoicenumber", "value": "2015001003"}],
                 "callback": {
@@ -160,7 +184,7 @@ def create_invoice(request):
         return redirect("login")
 
     if request.method == "POST":
-        amount_val = request.POST.get("amount") or 500
+        amount_val = request.POST.get("amount") or DEFAULT_AMOUNT_VND
         invoice = Invoice.objects.create(
             user=request.user,
             amount=amount_val,

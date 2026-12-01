@@ -842,6 +842,9 @@ class TestTier1PaymentsAndSearch(BaseE2ETestCase):
         url = reverse("create_invoice")
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
+        content = response.content.decode("utf-8")
+        self.assertIn("VND", content)
+        self.assertNotIn("USD", content)
 
         # Generate invoice
         post_res = self.client.post(url, {"amount": "500000"}, follow=False)
@@ -867,6 +870,8 @@ class TestTier1PaymentsAndSearch(BaseE2ETestCase):
             request=home_res.wsgi_request,
         )
         self.assertIn(str(inv.total), rendered)
+        self.assertIn("VND", rendered)
+        self.assertNotIn("$", rendered)
         self.assertIn(self.student_user.username, rendered)
         self.assert_branding_clean(rendered)
 
@@ -880,6 +885,9 @@ class TestTier1PaymentsAndSearch(BaseE2ETestCase):
 
         response = self.client.get(reverse("payment_gateways"))
         self.assertEqual(response.status_code, 200)
+        content = response.content.decode("utf-8")
+        self.assertIn("250000 VND", content)
+        self.assertNotIn("currency=USD", content)
         self.assert_branding_clean(response.content)
 
     def test_f67_payment_gateway_mock_interfaces(self):

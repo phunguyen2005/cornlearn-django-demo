@@ -51,7 +51,7 @@
 
             <div class="p-3 rounded-3 text-end" style="background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);">
                 <div class="small" style="color: #D2E4FF;">{% trans 'Số tiền thanh toán' %}</div>
-                <div class="h4 fw-bold text-white mb-0">${{ amount|default:"500" }}</div>
+                <div class="h4 fw-bold text-white mb-0">{{ amount|default:"500000"|floatformat:0 }} VND</div>
             </div>
         </div>
     </div>
@@ -101,6 +101,7 @@
                                 data-key="{{ key }}"
                                 data-description="{{ description }}"
                                 data-amount="{{ amount }}"
+                                data-currency="VND"
                                 data-locale="auto">
                             </script>
                         </form>
@@ -122,7 +123,7 @@
                             <span class="badge badge-info">Web3 / Crypto</span>
                         </div>
                         <p class="text-muted small mb-4">
-                            {% trans 'Hỗ trợ thanh toán học phí qua tài sản số (USDC, USDT, BTC, ETH) với xác nhận tự động.' %}
+                            {% trans 'Hỗ trợ thanh toán học phí quy đổi tương đương VND qua tài sản số (BTC, ETH) với xác nhận tự động.' %}
                         </p>
                     </div>
                     <div>
@@ -188,7 +189,7 @@
 
 {% block js %}
 <!-- Include the PayPal JavaScript SDK -->
-<script src="https://www.paypal.com/sdk/js?client-id=AabPcZJCP3oBL_2GTVXO58VnsyvVEzUrWORwilbX9fA5ywWdR9YSaIdu4v-nDVMIszpI1PEy9K-76jlW&currency=USD"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AabPcZJCP3oBL_2GTVXO58VnsyvVEzUrWORwilbX9fA5ywWdR9YSaIdu4v-nDVMIszpI1PEy9K-76jlW&currency=VND"></script>
 
 <script>
     function getCookie(name) {
@@ -229,7 +230,8 @@
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
-                            value: '1.44'
+                            currency_code: 'VND',
+                            value: '{{ amount|default:"500000"|floatformat:0 }}'
                         }
                     }]
                 });

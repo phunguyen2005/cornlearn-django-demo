@@ -145,7 +145,7 @@
 				{% endif %}
 
 				<li class="{% if '/payments/' in request.path or '/invoices' in request.path %}active{% endif %}">
-					<a href="{% url 'create_invoice' %}"><i class="fas fa-file-invoice-dollar"></i><span>{% trans 'Quản lý hóa đơn' %}</span></a>
+					<a href="{% url 'create_invoice' %}"><i class="fas fa-file-invoice"></i><span>{% trans 'Quản lý hóa đơn' %}</span></a>
 				</li>
 
 				<li class="{% if request.path == prof or '/profile/' in request.path and request.path != ep %}active{% endif %}">

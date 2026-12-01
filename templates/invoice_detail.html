@@ -86,8 +86,8 @@
                                 <div class="fw-semibold text-dark">{% trans 'Học phí & Lệ phí đào tạo trực tuyến CornLearn' %}</div>
                                 <div class="small text-muted">{% trans 'Mã phiếu:' %} {{ invoice.invoice_code|default:invoice.id }}</div>
                             </td>
-                            <td class="text-center fw-semibold">${{ invoice.amount }}</td>
-                            <td class="text-end fw-bold text-primary fs-5">${{ invoice.total }}</td>
+                            <td class="text-center fw-semibold">{{ invoice.amount|floatformat:0 }} VND</td>
+                            <td class="text-end fw-bold text-primary fs-5">{{ invoice.total|floatformat:0 }} VND</td>
                         </tr>
                     </tbody>
                 </table>

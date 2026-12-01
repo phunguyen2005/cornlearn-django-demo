@@ -20,7 +20,7 @@
             <div>
                 <div class="d-flex align-items-center gap-2 mb-2">
                     <span class="badge rounded-pill" style="background-color: rgba(255, 255, 255, 0.2); color: #FFFFFF;">
-                        <i class="fas fa-file-invoice-dollar me-1"></i> {% trans 'Tài chính sinh viên' %}
+                        <i class="fas fa-file-invoice me-1"></i> {% trans 'Tài chính sinh viên' %}
                     </span>
                     <span class="badge rounded-pill" style="background-color: #DBE1FF; color: #003761; font-weight: 600;">
                         {{ invoices|length }} {% trans 'Hóa đơn' %}
@@ -52,11 +52,11 @@
                         {% csrf_token %}
                         <div class="mb-3">
                             <label for="invoice-amount" class="form-label small fw-semibold text-dark">
-                                {% trans 'Số tiền thanh toán (USD / EUR)' %} <span class="text-danger">*</span>
+                                {% trans 'Số tiền thanh toán (VND)' %} <span class="text-danger">*</span>
                             </label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-secondary">$</span>
-                                <input id="invoice-amount" type="number" step="any" min="1" name="amount" class="form-control" placeholder="500" required="true">
+                                <input id="invoice-amount" type="number" step="any" min="1" name="amount" class="form-control" placeholder="500000" required="true">
+                                <span class="input-group-text bg-light fw-bold text-secondary">VND</span>
                             </div>
                         </div>
 
@@ -107,8 +107,8 @@
                                     <code class="small text-dark fw-semibold">{{ invoice.invoice_code|default:invoice.id|truncatechars:18 }}</code>
                                 </td>
                                 <td class="fw-medium text-dark">{{ invoice.user }}</td>
-                                <td class="text-center fw-semibold text-dark">${{ invoice.amount }}</td>
-                                <td class="text-center text-secondary">${{ invoice.total }}</td>
+                                <td class="text-center fw-semibold text-dark">{{ invoice.amount|floatformat:0 }} VND</td>
+                                <td class="text-center text-secondary">{{ invoice.total|floatformat:0 }} VND</td>
                                 <td class="text-center">
                                     {% if invoice.payment_complete %}
                                     <span class="badge badge-success">
